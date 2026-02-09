@@ -22,6 +22,20 @@ class ProfileController extends Controller
     }
 
     /**
+     * Show the profile dashboard with bookings and payments.
+     */
+    public function dashboard(Request $request): View
+    {
+        $user = $request->user();
+
+        $bookings = $user->bookings()->with('event')->latest()->get();
+
+        $totalPaid = $bookings->sum('total_price');
+
+        return view('profile.dashboard', compact('user', 'bookings', 'totalPaid'));
+    }
+
+    /**
      * Update the user's profile information.
      */
     public function update(ProfileUpdateRequest $request): RedirectResponse

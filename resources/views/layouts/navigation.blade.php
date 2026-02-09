@@ -10,8 +10,8 @@
             </div>
 
             <!-- Center: Navigation links -->
-            <div class="hidden lg:flex items-center gap-8">
-                <a href="#" class="text-gray-700 dark:text-gray-200 hover:text-gray-900 dark:hover:text-white">Destinations</a>
+                <div class="hidden lg:flex items-center gap-8">
+                <a href="{{ route('dashboard') }}" class="text-gray-700 dark:text-gray-200 hover:text-gray-900 dark:hover:text-white">Destinations</a>
                 <a href="{{ route('events.index') }}" class="text-gray-700 dark:text-gray-200 hover:text-gray-900 dark:hover:text-white">Events</a>
                 <a href="#" class="text-gray-700 dark:text-gray-200 hover:text-gray-900 dark:hover:text-white">Stories</a>
             </div>
@@ -51,12 +51,9 @@
                         </x-slot>
 
                         <x-slot name="content">
-                            <x-dropdown-link :href="route('profile.edit')">{{ __('Profile') }}</x-dropdown-link>
+                            <x-dropdown-link :href="route('profile.dashboard')">{{ __('Profile') }}</x-dropdown-link>
 
-                            <form method="POST" action="{{ route('logout') }}">
-                                @csrf
-                                <x-dropdown-link :href="route('logout')" onclick="event.preventDefault(); this.closest('form').submit();">{{ __('Log Out') }}</x-dropdown-link>
-                            </form>
+                                <button type="button" class="w-full text-left px-4 py-2 text-sm text-gray-700 hover:bg-gray-100" onclick="document.getElementById('logout-modal').classList.remove('hidden')">{{ __('Log Out') }}</button>
                         </x-slot>
                     </x-dropdown>
                 @endguest
@@ -73,6 +70,11 @@
             </div>
         </div>
     </div>
+
+    @include('partials.logout-modal')
+    <form id="logout-form" method="POST" action="{{ route('logout') }}" class="hidden">
+        @csrf
+    </form>
 
     <!-- Responsive Navigation Menu (unchanged) -->
     <div :class="{'block': open, 'hidden': ! open}" class="hidden lg:hidden">
@@ -101,8 +103,8 @@
 
             <div class="mt-3 space-y-1">
                 @auth
-                    <x-responsive-nav-link :href="route('profile.edit')">{{ __('Profile') }}</x-responsive-nav-link>
-                    <form method="POST" action="{{ route('logout') }}">@csrf<x-responsive-nav-link :href="route('logout')" onclick="event.preventDefault(); this.closest('form').submit();">{{ __('Log Out') }}</x-responsive-nav-link></form>
+                    <x-responsive-nav-link :href="route('profile.dashboard')">{{ __('Profile') }}</x-responsive-nav-link>
+                    <button class="w-full text-left px-4 py-2 text-sm text-gray-700 hover:bg-gray-100" onclick="document.getElementById('logout-modal').classList.remove('hidden')">{{ __('Log Out') }}</button>
                 @else
                     <x-responsive-nav-link :href="route('login')">{{ __('Log in') }}</x-responsive-nav-link>
                     @if (Route::has('register'))

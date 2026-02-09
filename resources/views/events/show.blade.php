@@ -19,12 +19,11 @@
     <p><strong>Capacity:</strong> {{ $event->capacity }}</p>
 
     @auth
-        <form action="{{ route('events.book', $event) }}" method="POST" class="mt-4 flex items-center gap-3">
-            @csrf
-            <label for="seats_reserved">Seats</label>
-            <input class="border rounded px-2 py-1" type="number" name="seats_reserved" id="seats_reserved" value="1" min="1" />
-            <button class="px-3 py-1 bg-[#1b1b18] text-white rounded-sm" type="submit">Book</button>
-        </form>
+        <div class="mt-4 flex items-center gap-3">
+            <a href="{{ route('events.create-booking', $event) }}" class="px-3 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition">
+                Book Event
+            </a>
+        </div>
     @else
         <p class="mt-4"><a href="{{ route('login') }}" class="underline">Log in</a> to book.</p>
     @endauth

@@ -16,6 +16,10 @@ class Booking extends Model
         'seats_reserved',
         'total_price',
         'status',
+        'purpose',
+        'speakers_host',
+        'venue_notes',
+        'payment_method',
     ];
 
     public function event(): BelongsTo

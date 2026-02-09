@@ -20,6 +20,15 @@ class Event extends Model
         'price',
     ];
 
+    /**
+     * Cast date/time fields to Carbon instances so ->format() works in views.
+     *
+     * @var array<string,string>
+     */
+    protected $casts = [
+        'start_at' => 'datetime',
+        'end_at' => 'datetime',
+    ];
     public function bookings(): HasMany
     {
         return $this->hasMany(Booking::class);
